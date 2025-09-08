@@ -1,0 +1,753 @@
+PENJELASAN RANDOM< CATATAN SOAL JAVA LANGUAGE 
+
+## 🔍 `public static void main(String[] args)`
+
+Ini adalah **method utama** yang dijalankan saat kamu nge-run program Java.
+
+---
+
+### ✳️ 1. `public`
+
+Artinya: method ini **bisa diakses dari luar class**.
+Java butuh akses method ini dari luar waktu program dijalankan, jadi harus `public`.
+
+> 🔑 Bayangin kayak pintu utama rumah kamu harus terbuka (public), supaya sistem Java bisa "masuk" ke program kamu.
+
+---
+
+### ✳️ 2. `static`
+
+Artinya: method ini **milik class, bukan objek**.
+Jadi kamu bisa jalanin method ini **tanpa bikin objek dari class tersebut**.
+
+> 🔧 Java bisa langsung manggil `main()` tanpa harus `new HelloWorld()` dulu. Lebih simpel dan cepat.
+
+---
+
+### ✳️ 3. `void`
+
+Artinya: method ini **tidak mengembalikan nilai apapun**.
+Dia cuma **jalanin kode**, bukan kasih hasil balik.
+
+> ⚠ Kalau method ngembaliin hasil (kayak `int`, `String`, dll), kamu ganti `void` jadi itu.
+
+---
+
+### ✳️ 4. `main`
+
+Ini **nama method-nya** → wajib namanya `main`, karena Java **selalu mulai dari sini**.
+
+> 🚀 Ini titik awal eksekusi program Java. Tanpa `main`, program gak bisa jalan.
+
+---
+
+### ✳️ 5. `(String[] args)`
+
+Ini **parameter** — artinya method `main` bisa nerima **argumen dari command line**.
+
+* `String[]` = array dari `String` (teks)
+* `args` = nama variabel (bebas, tapi biasanya ditulis `args`)
+
+Contoh:
+
+```bash
+java HelloWorld satu dua tiga
+```
+
+Maka:
+
+```java
+args[0] == "satu"
+args[1] == "dua"
+args[2] == "tiga"
+```
+
+> ⚙ Ini berguna kalau kamu mau input data dari terminal saat run program.
+
+---
+
+## 💡 Contoh pemakaian `args`:
+
+```java
+public class HelloArgs {
+    public static void main(String[] args) {
+        System.out.println("Argumen pertama: " + args[0]);
+    }
+}
+```
+
+Jalankan dengan:
+
+```bash
+java HelloArgs Halo
+```
+
+Output:
+
+```
+Argumen pertama: Halo
+```
+
+---
+
+### 🧠 Jadi kesimpulannya:
+
+| Bagian            | Arti                                             |
+| ----------------- | ------------------------------------------------ |
+| `public`          | Bisa diakses dari luar                           |
+| `static`          | Bisa dipanggil tanpa buat objek                  |
+| `void`            | Tidak mengembalikan nilai                        |
+| `main`            | Titik awal eksekusi program                      |
+| `(String[] args)` | Tempat nerima input dari command line (opsional) |
+
+---
+
+Kalau kamu paham ini, kamu udah ngerti fondasi utama cara kerja program Java!
+
+-------------------------------------------------------------------------------------------------------------
+Oke! Pertanyaan bagus lagi. Sekarang kita bahas bagian ini:
+
+---
+
+## 🔹 `import java.util.Scanner;`
+
+Ini adalah **perintah untuk mengimpor (memanggil) class `Scanner`** dari Java supaya bisa dipakai di program kamu.
+
+---
+
+### 📦 1. Apa itu `import`?
+
+`import` artinya: **panggil class dari pustaka (library) Java bawaan**, supaya bisa dipakai dalam program kamu.
+
+> Seperti kamu bilang ke Java: “Aku mau pakai alat Scanner ya!”
+
+---
+
+### 🧰 2. Apa itu `Scanner`?
+
+`Scanner` adalah **class di Java** yang digunakan untuk **membaca input dari keyboard**, file, atau teks lainnya.
+
+Contohnya:
+
+```java
+Scanner input = new Scanner(System.in);
+```
+
+Itu artinya kamu membuat **Scanner bernama `input`** yang membaca **input dari keyboard (System.in)**.
+
+---
+
+### 🔎 3. Apa itu `java.util`?
+
+Penjelasan per bagian:
+
+* `java` = paket utama dari bahasa Java
+* `util` = sub-paket yang isinya **"utility classes"** (alat bantu), seperti `Scanner`, `Random`, `ArrayList`, dll.
+* `Scanner` = nama class yang kamu ambil dari paket `util`
+
+---
+
+### 💡 Analogi:
+
+Bayangkan kamu sedang bikin program, dan kamu mau **pakai alat input dari luar** (bukan bawaan program sendiri).
+
+* `import java.util.Scanner;` = kayak kamu buka kotak alat dan ambil “Scanner” dari rak “util”.
+
+---
+
+### 📄 Contoh penggunaannya:
+
+```java
+import java.util.Scanner;
+
+public class InputContoh {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Masukkan nama: ");
+        String nama = input.nextLine();
+
+        System.out.println("Halo, " + nama + "!");
+
+        input.close();
+    }
+}
+```
+
+---
+
+### ❗ Kalau gak kamu tulis `import java.util.Scanner;`, maka:
+
+Waktu kamu nulis ini:
+
+```java
+Scanner input = new Scanner(System.in);
+```
+
+Java akan error:
+
+```
+Cannot find symbol
+  symbol: class Scanner
+```
+
+Karena kamu belum “memanggil” class Scanner ke program kamu.
+
+---
+
+### 🧠 Kesimpulan:
+
+| Bagian      | Fungsi                                   |
+| ----------- | ---------------------------------------- |
+| `import`    | Memanggil class dari library luar        |
+| `java.util` | Paket yang berisi class-class alat bantu |
+| `Scanner`   | Class yang dipakai untuk membaca input   |
+| `System.in` | Sumber input dari keyboard               |
+
+------------------------------------------------------------------------------------------------------------------------------------
+Yes, **ada banyak banget tipe `import` selain `import java.util.Scanner;`** — karena Java punya banyak **library (perpustakaan)** bawaan yang berisi class-class penting.
+
+---
+
+## ✅ Contoh `import` lain yang umum digunakan di Java:
+
+| Kegunaan                        | Class yang Diimpor                        | Sintaks `import`                                                     |
+| ------------------------------- | ----------------------------------------- | -------------------------------------------------------------------- |
+| 📥 Input dari user              | `Scanner`                                 | `import java.util.Scanner;`                                          |
+| 🎲 Angka acak (random)          | `Random`                                  | `import java.util.Random;`                                           |
+| 📚 List dinamis (seperti array) | `ArrayList`                               | `import java.util.ArrayList;`                                        |
+| 🗺️ Key-Value pair              | `HashMap`                                 | `import java.util.HashMap;`                                          |
+| 📁 Baca tulis file              | `Files`, `Paths`                          | `import java.nio.file.*;`                                            |
+| ⏱️ Waktu dan tanggal            | `LocalDate`, `LocalTime`, `LocalDateTime` | `import java.time.*;`                                                |
+| 📐 Matematika                   | `Math` (tidak perlu import)               | ❌ (langsung bisa dipakai tanpa import)                               |
+| 🧵 Thread                       | `Thread`, `Runnable`                      | `import java.lang.Thread;` (tapi ini otomatis)                       |
+| 📄 Format teks / angka          | `Formatter`, `DecimalFormat`              | `import java.util.Formatter;` atau `import java.text.DecimalFormat;` |
+
+---
+
+### 💡 Contoh kode dengan import-import lain:
+
+#### 🔁 Contoh pakai `Random`:
+
+```java
+import java.util.Random;
+
+public class AcakAngka {
+    public static void main(String[] args) {
+        Random rand = new Random();
+        int angka = rand.nextInt(100); // angka 0 - 99
+        System.out.println("Angka acak: " + angka);
+    }
+}
+```
+
+---
+
+#### 📚 Contoh pakai `ArrayList`:
+
+```java
+import java.util.ArrayList;
+
+public class ListContoh {
+    public static void main(String[] args) {
+        ArrayList<String> buah = new ArrayList<>();
+        buah.add("Apel");
+        buah.add("Pisang");
+        System.out.println("Isi list: " + buah);
+    }
+}
+```
+
+---
+
+#### 📁 Contoh pakai `Files` (baca file):
+
+```java
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.io.IOException;
+import java.util.List;
+
+public class BacaFile {
+    public static void main(String[] args) throws IOException {
+        List<String> lines = Files.readAllLines(Paths.get("data.txt"));
+        for (String line : lines) {
+            System.out.println(line);
+        }
+    }
+}
+```
+
+---
+
+## 🤔 Tips Penting:
+
+### 🔸 Bisa pakai `*` untuk import semua class dalam satu package
+
+```java
+import java.util.*;
+```
+
+Artinya: kamu mengimpor **semua class** dalam `java.util`, termasuk `Scanner`, `Random`, `ArrayList`, dll.
+Tapi **hati-hati**: ini bikin import jadi tidak spesifik. Lebih baik tetap jelas kalau tahu class mana yang dipakai.
+
+---
+
+### 🔸 Ada `static import` juga!
+
+Contoh:
+
+```java
+import static java.lang.Math.*;
+
+public class MathContoh {
+    public static void main(String[] args) {
+        System.out.println(sqrt(16));  // bisa langsung tanpa Math.sqrt
+    }
+}
+```
+
+---
+
+## 🚀 Kesimpulan:
+
+* ✅ **Banyak banget tipe `import` di Java**, tergantung kebutuhan kamu.
+* ✅ Semua itu berasal dari **package** Java bawaan (`java.util`, `java.time`, `java.io`, dll)
+* ✅ Kamu hanya perlu import **kalau class-nya bukan bagian dari `java.lang`** (karena itu otomatis ter-import).
+
+----------------------------------------------------------------------------------------------------------------------------
+Oke, siap! Aku jelasin satu-satu dari daftar contoh `import` yang aku kasih tadi. Aku buat sesimpel dan sedetail mungkin supaya kamu paham tiap fungsi dan kegunaannya.
+
+---
+
+# Penjelasan Detail dari Contoh `import` di Java
+
+---
+
+### 1. `import java.util.Scanner;`
+
+* **Fungsi:** Untuk membaca input dari user lewat keyboard.
+* **Kegunaan:** Kalau kamu mau program Java kamu menerima input teks atau angka yang diketik user.
+* **Contoh penggunaan:**
+
+  ```java
+  Scanner input = new Scanner(System.in);
+  String nama = input.nextLine();
+  ```
+
+---
+
+### 2. `import java.util.Random;`
+
+* **Fungsi:** Untuk membuat angka acak (random).
+* **Kegunaan:** Kalau kamu mau bikin program yang hasilnya tidak bisa ditebak, misal game, simulasi, dll.
+* **Metode populer:**
+
+  * `nextInt(int n)` → angka acak dari 0 sampai n-1
+  * `nextDouble()` → angka acak antara 0.0 sampai kurang dari 1.0
+* **Contoh penggunaan:**
+
+  ```java
+  Random rand = new Random();
+  int angka = rand.nextInt(10);  // 0 sampai 9
+  ```
+
+---
+
+### 3. `import java.util.ArrayList;`
+
+* **Fungsi:** Menyimpan daftar data yang ukurannya bisa berubah-ubah (dinamis).
+* **Kegunaan:** Kalau kamu mau menyimpan banyak data tapi gak tahu jumlahnya dari awal, atau mau menambah/hapus data mudah.
+* **Berbeda dengan array biasa:**
+
+  * Array ukuran tetap, ArrayList bisa tambah dan hapus data
+* **Contoh penggunaan:**
+
+  ```java
+  ArrayList<String> listNama = new ArrayList<>();
+  listNama.add("Budi");
+  listNama.add("Sari");
+  System.out.println(listNama.get(0));  // Budi
+  ```
+
+---
+
+### 4. `import java.util.HashMap;`
+
+* **Fungsi:** Menyimpan pasangan kunci (key) dan nilai (value).
+* **Kegunaan:** Kalau kamu mau cari data berdasarkan key dengan cepat. Misal: nomor telepon berdasarkan nama, atau data pengguna berdasarkan ID.
+* **Contoh penggunaan:**
+
+  ```java
+  HashMap<String, String> telepon = new HashMap<>();
+  telepon.put("Budi", "08123456789");
+  System.out.println(telepon.get("Budi"));  // 08123456789
+  ```
+
+---
+
+### 5. `import java.nio.file.*;`
+
+* **Fungsi:** Untuk operasi baca tulis file dan folder.
+* **Kegunaan:** Kalau kamu mau membaca isi file, menulis file, membuat folder, dll.
+* **Class penting:**
+
+  * `Files` → operasi file
+  * `Paths` → alamat file/folder
+* **Contoh penggunaan:**
+
+  ```java
+  List<String> lines = Files.readAllLines(Paths.get("data.txt"));
+  ```
+
+---
+
+### 6. `import java.time.*;`
+
+* **Fungsi:** Mengelola tanggal dan waktu.
+* **Kegunaan:** Kalau kamu mau dapat tanggal sekarang, hitung durasi, format tanggal, dll.
+* **Class penting:**
+
+  * `LocalDate` → tanggal (tahun, bulan, hari) tanpa waktu
+  * `LocalTime` → waktu (jam, menit, detik) tanpa tanggal
+  * `LocalDateTime` → tanggal dan waktu lengkap
+* **Contoh penggunaan:**
+
+  ```java
+  LocalDate today = LocalDate.now();
+  System.out.println(today);
+  ```
+
+---
+
+### 7. `Math` (tidak perlu import)
+
+* **Fungsi:** Fungsi matematika seperti akar kuadrat, pangkat, trigonometri, dll.
+* **Kegunaan:** Buat perhitungan matematis kompleks.
+* **Contoh:**
+
+  ```java
+  double akar = Math.sqrt(16);
+  double pangkat = Math.pow(2, 3);
+  ```
+
+---
+
+### 8. `import java.lang.Thread;` (otomatis)
+
+* **Fungsi:** Membuat program berjalan secara paralel/multi-threading.
+* **Kegunaan:** Kalau kamu mau program yang bisa melakukan banyak tugas sekaligus.
+* **Note:** `java.lang` selalu di-import otomatis, jadi kamu gak perlu tulis ini.
+* **Contoh penggunaan:**
+
+  ```java
+  Thread t = new Thread(() -> System.out.println("Thread jalan"));
+  t.start();
+  ```
+
+---
+
+### 9. `import java.util.Formatter;` atau `import java.text.DecimalFormat;`
+
+* **Fungsi:** Membantu format output teks dan angka.
+* **Kegunaan:** Buat nge-format angka desimal, persen, mata uang, atau format teks rapi.
+* **Contoh penggunaan Formatter:**
+
+  ```java
+  Formatter fmt = new Formatter();
+  fmt.format("Nilai: %.2f", 123.456);
+  System.out.println(fmt);
+  ```
+* **Contoh penggunaan DecimalFormat:**
+
+  ```java
+  DecimalFormat df = new DecimalFormat("#,###.00");
+  System.out.println(df.format(1234567.89));
+  ```
+
+--------------------------------------------------------------
+
+KALAU TANPA SCANNER
+
+public class UserInfo {
+    public static void main(String[] data) {
+        // Data langsung ditulis, gak pakai input dari keyboard
+        String nama = "Muhammad Arif Rachman";
+        int umur = 25;
+
+        System.out.println("Halo, " + nama + "! Umur kamu " + umur + " tahun.");
+    }
+}
+------------------------------------------------------------------------------------------------------------------
+
+Contoh program yang sudah kubuat 
+
+1 KALKULATOR
+
+import java.util.Scanner;
+
+public class Kalkulator {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        boolean jalanTerus = true;
+    
+        while (jalanTerus) {
+            System.out.println("=== Kalkulator Sederhana ===");
+            System.out.println("1. Tambah");
+            System.out.println("2. Kurang");
+            System.out.println("3. Kali");
+            System.out.println("4. Bagi");
+            System.out.println("5. Keluar");
+            System.out.print("Pilih menu (1-5): ");
+            int pilihan = input.nextInt();
+    
+            if (pilihan == 5) {
+                System.out.println("Terima kasih, program selesai.");
+                jalanTerus = false;
+            } else {
+                System.out.print("Masukkan angka pertama: ");
+                double angka1 = input.nextDouble();
+    
+                System.out.print("Masukkan angka kedua: ");
+                double angka2 = input.nextDouble();
+    
+                switch (pilihan) {
+                    case 1:
+                        System.out.println("Hasil: " + tambah(angka1, angka2));
+                        break;
+                    case 2:
+                        System.out.println("Hasil: " + kurang(angka1, angka2));
+                        break;
+                    case 3:
+                        System.out.println("Hasil: " + kali(angka1, angka2));
+                        break;
+                    case 4:
+                        if (angka2 == 0) {
+                            System.out.println("Error: Tidak bisa dibagi 0.");
+                        } else {
+                            System.out.println("Hasil: " + bagi(angka1, angka2));
+                        }
+                        break;
+                    default:
+                        System.out.println("Menu tidak valid!");
+                }
+            }
+    
+            System.out.println(); // baris kosong biar rapi
+        }
+    
+        input.close();
+    }
+    
+    // Method tambahan
+    public static double tambah(double a, double b) {
+        return a + b;
+    }
+    
+    public static double kurang(double a, double b) {
+        return a - b;
+    }
+    
+    public static double kali(double a, double b) {
+        return a * b;
+    }
+    
+    public static double bagi(double a, double b) {
+        return a / b;
+    }
+}
+
+2. KATEGORI USIA
+
+import java.util.Scanner;
+
+public class AgeCategory {
+    public static void main(String[] data) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Masukkan nama kamu: ");
+        String nama = input.nextLine();
+    
+        System.out.print("Masukkan umur kamu: ");
+        int umur = input.nextInt();
+    
+        System.out.println(); // baris kosong untuk rapi
+    
+        // Validasi umur
+        if (umur < 0) {
+            System.out.println("Umur tidak boleh negatif!");
+        } else {
+            // Cek kategori umur
+            if (umur < 13) {
+                System.out.println("Halo " + nama + ", kamu masih anak-anak.");
+            } else if (umur < 20) {
+                System.out.println("Halo " + nama + ", kamu remaja.");
+            } else if (umur < 60) {
+                System.out.println("Halo " + nama + ", kamu dewasa.");
+            } else {
+                System.out.println("Halo " + nama + ", kamu lansia.");
+            }
+        }
+    
+        input.close();
+    }
+}
+----------------------------------------------------------------------------------------------------------------
+ALGORITMA , FLOWCHART DARI PROGRAM DI BAWAH 
+[Mulai]
+   |
+   v
+[Buat Scanner dan ArrayList daftarTugas]
+   |
+   v
+[Set jalanTerus = true]
+   |
+   v
+----------< PERULANGAN WHILE (jalanTerus) >----------
+   |
+   v
+[Tampilkan Menu Pilihan]
+   |
+   v
+[Input pilihan dari user]
+   |
+   v
+[Switch pilihan:]
+   |
+   +--> [Case 1: Tambah Tugas]
+   |        |
+   |        v
+   |  [Input nama tugas]
+   |        |
+   |        v
+   |  [Tambah ke daftarTugas]
+   |        |
+   |        v
+   |    [Tugas ditambahkan]
+   |
+   +--> [Case 2: Lihat Semua Tugas]
+   |        |
+   |        v
+   |  [Cek daftarTugas kosong?]
+   |        |
+   |     (Ya) --> [Tampilkan: Tidak ada tugas]
+   |        |
+   |     (Tidak) --> [Tampilkan daftar tugas satu per satu]
+   |
+   +--> [Case 3: Hapus Tugas]
+   |        |
+   |        v
+   |  [Cek daftarTugas kosong?]
+   |        |
+   |     (Ya) --> [Tampilkan: Tidak ada tugas untuk dihapus]
+   |        |
+   |     (Tidak) --> [Tampilkan semua tugas dengan nomor]
+   |                  |
+   |                  v
+   |         [Input nomor tugas yang ingin dihapus]
+   |                  |
+   |                  v
+   |         [Validasi nomor input]
+   |                  |
+   |             (Valid) --> [Hapus tugas & tampilkan nama yang dihapus]
+   |             (Tidak valid) --> [Tampilkan pesan error]
+   |
+   +--> [Case 4: Keluar]
+   |        |
+   |        v
+   |  [Tampilkan: Terima kasih]
+   |        |
+   |        v
+   |  [Set jalanTerus = false]
+   |
+   +--> [Default: Pilihan tidak valid]
+   |
+   v
+----------< AKHIR PERULANGAN WHILE >----------
+   |
+   v
+[Tutup Scanner]
+   |
+   v
+[Selesai]
+
+-------------------------------------------------------------------------------------------
+PROGRAM YANG DIMAKSUD, BENTUK JADI CODE
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Tugas {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        ArrayList<String> daftarTugas = new ArrayList<>();
+        boolean jalanTerus = true;
+
+        while (jalanTerus) {
+            System.out.println("\n=== MENU TO-DO LIST ===");
+            System.out.println("1. Tambah Tugas");
+            System.out.println("2. Lihat Semua Tugas");
+            System.out.println("3. Tandai Tugas Selesai (hapus)");
+            System.out.println("4. Keluar");
+            System.out.print("Pilih menu (1-4): ");
+            int pilihan = input.nextInt();
+            input.nextLine(); // Buang newline
+    
+            switch (pilihan) {
+                case 1:
+                    System.out.print("Tulis nama tugas: ");
+                    String tugasBaru = input.nextLine();
+                    daftarTugas.add(tugasBaru);
+                    System.out.println("Tugas ditambahkan!");
+                    break;
+    
+                case 2:
+                    if (daftarTugas.isEmpty()) {
+                        System.out.println("Tidak ada tugas saat ini.");
+                    } else {
+                        System.out.println("Daftar Tugas:");
+                        for (int i = 0; i < daftarTugas.size(); i++) {
+                            System.out.println((i + 1) + ". " + daftarTugas.get(i));
+                        }
+                    }
+                    break;
+    
+                case 3:
+                    if (daftarTugas.isEmpty()) {
+                        System.out.println("Tidak ada tugas untuk dihapus.");
+                    } else {
+                        System.out.println("Tugas yang sedang ada:");
+                        for (int i = 0; i < daftarTugas.size(); i++) {
+                            System.out.println((i + 1) + ". " + daftarTugas.get(i));
+                        }
+    
+                        System.out.print("Masukkan nomor tugas yang sudah selesai: ");
+                        int nomorHapus = input.nextInt();
+                        input.nextLine(); // Buang newline
+    
+                        if (nomorHapus >= 1 && nomorHapus <= daftarTugas.size()) {
+                            String tugasSelesai = daftarTugas.remove(nomorHapus - 1);
+                            System.out.println("Tugas \"" + tugasSelesai + "\" telah dihapus.");
+                        } else {
+                            System.out.println("Nomor tidak valid.");
+                        }
+                    }
+                    break;
+    
+                case 4:
+                    jalanTerus = false;
+                    System.out.println("Terima kasih telah menggunakan To-Do List!");
+                    break;
+    
+                default:
+                    System.out.println("Pilihan tidak valid!");
+            }
+        }
+    
+        input.close();
+    }
+}
+
+
+
